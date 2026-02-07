@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Gerador de Ícones</title>
+</head>
+<body>
+  <h1>Gerador de Ícones Feira Certa</h1>
+  <p>Abra o console do navegador para ver os links de download</p>
+  
+  <script>
+    // Função para criar ícone
+    function createIcon(size) {
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      
+      // Fundo azul
+      ctx.fillStyle = '#2563EB';
+      ctx.fillRect(0, 0, size, size);
+      
+      // Carrinho simplificado (branco)
+      ctx.fillStyle = '#FFFFFF';
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = size * 0.05;
+      
+      const scale = size / 192;
+      
+      // Corpo do carrinho
+      ctx.beginPath();
+      ctx.arc(60 * scale, 150 * scale, 12 * scale, 0, Math.PI * 2);
+      ctx.fill();
+      
+      ctx.beginPath();
+      ctx.arc(130 * scale, 150 * scale, 12 * scale, 0, Math.PI * 2);
+      ctx.fill();
+      
+      // Corpo
+      ctx.strokeRect(50 * scale, 50 * scale, 90 * scale, 80 * scale);
+      ctx.fillRect(50 * scale, 50 * scale, 90 * scale, 15 * scale);
+      
+      // Check
+      ctx.beginPath();
+      ctx.lineWidth = size * 0.08;
+      ctx.moveTo(70 * scale, 95 * scale);
+      ctx.lineTo(85 * scale, 110 * scale);
+      ctx.lineTo(120 * scale, 75 * scale);
+      ctx.stroke();
+      
+      return canvas;
+    }
+    
+    // Gerar ícones
+    const sizes = [192, 512];
+    sizes.forEach(size => {
+      const canvas = createIcon(size);
+      const link = document.createElement('a');
+      link.download = `icon-${size}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.textContent = `Download icon-${size}.png`;
+      link.style.display = 'block';
+      link.style.margin = '10px';
+      document.body.appendChild(link);
+      
+      console.log(`Ícone ${size}x${size} gerado. Clique para baixar.`);
+    });
+  </script>
+</body>
+</html>

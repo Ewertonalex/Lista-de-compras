@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="Lista de compras com controle de gastos em tempo real" />
+  <meta name="theme-color" content="#2563EB" />
+  <link rel="icon" type="image/png" href="/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <title>Feira Certa</title>
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 2L7.17 4H4c-1.1 0-2 .9-2 2v13c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z" fill="currentColor"/>
+          <path d="M12 9l-1.5 4.5h3L12 9z" fill="currentColor"/>
+          <path d="M14 13.5l1.5-1.5-1.5-1.5v3z" fill="currentColor"/>
+        </svg>
+        <h1>Feira Certa</h1>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-main">
+      <!-- Resumo -->
+      <section class="summary-section">
+        <h2 class="section-title">Orçamento</h2>
+        <div class="budget-input-wrapper">
+          <span class="currency-symbol">R$</span>
+          <input 
+            type="text" 
+            id="budgetInput" 
+            class="budget-input" 
+            placeholder="0,00"
+            inputmode="decimal"
+          />
+        </div>
+        
+        <div class="summary-cards">
+          <div class="summary-card">
+            <span class="summary-label">Total Estimado</span>
+            <span class="summary-value" id="totalEstimated">R$ 0,00</span>
+          </div>
+          <div class="summary-card">
+            <span class="summary-label">Total Gasto</span>
+            <span class="summary-value" id="totalSpent">R$ 0,00</span>
+          </div>
+        </div>
+
+        <div class="balance-display" id="balanceDisplay">
+          <span class="balance-label">Saldo Disponível</span>
+          <span class="balance-value" id="balanceValue">R$ 0,00</span>
+        </div>
+
+        <div class="progress-bar-container">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div class="progress-info">
+          <span id="progressPercentage">0%</span>
+          <span>do orçamento</span>
+        </div>
+      </section>
+
+      <!-- Adicionar Item -->
+      <section class="add-item-section">
+        <h2 class="section-title">Adicionar Item</h2>
+        <div class="add-item-form">
+          <div class="form-group">
+            <label for="itemName">Nome do produto</label>
+            <input 
+              type="text" 
+              id="itemName" 
+              class="form-input" 
+              placeholder="Ex: Arroz 5kg"
+              autocomplete="off"
+            />
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="itemQuantity">Quantidade</label>
+              <div class="quantity-input">
+                <button type="button" class="qty-btn" id="decreaseQty">−</button>
+                <input 
+                  type="number" 
+                  id="itemQuantity" 
+                  class="form-input qty-input" 
+                  value="1"
+                  min="1"
+                  inputmode="numeric"
+                />
+                <button type="button" class="qty-btn" id="increaseQty">+</button>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="itemPrice">Valor Unitário</label>
+              <div class="price-input-wrapper">
+                <span class="currency-symbol">R$</span>
+                <input 
+                  type="text" 
+                  id="itemPrice" 
+                  class="form-input price-input" 
+                  placeholder="0,00"
+                  inputmode="decimal"
+                />
+              </div>
+            </div>
+          </div>
+
+          <button type="button" id="addItemBtn" class="btn btn-primary btn-large">
+            Adicionar à Lista
+          </button>
+        </div>
+      </section>
+
+      <!-- Lista de Itens -->
+      <section class="items-section">
+        <div class="section-header">
+          <h2 class="section-title">Minha Lista</h2>
+          <button type="button" id="clearListBtn" class="btn btn-secondary btn-small">
+            Limpar Lista
+          </button>
+        </div>
+        
+        <div id="itemsList" class="items-list">
+          <div class="empty-state">
+            <svg class="empty-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z" fill="currentColor"/>
+            </svg>
+            <p>Sua lista está vazia</p>
+            <p class="empty-subtitle">Adicione produtos acima para começar</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Modal de Edição -->
+    <div id="editModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Editar Item</h3>
+          <button type="button" class="modal-close" id="closeModal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="editItemName">Nome do produto</label>
+            <input 
+              type="text" 
+              id="editItemName" 
+              class="form-input" 
+              autocomplete="off"
+            />
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="editItemQuantity">Quantidade</label>
+              <div class="quantity-input">
+                <button type="button" class="qty-btn" id="editDecreaseQty">−</button>
+                <input 
+                  type="number" 
+                  id="editItemQuantity" 
+                  class="form-input qty-input" 
+                  value="1"
+                  min="1"
+                  inputmode="numeric"
+                />
+                <button type="button" class="qty-btn" id="editIncreaseQty">+</button>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="editItemPrice">Valor Unitário</label>
+              <div class="price-input-wrapper">
+                <span class="currency-symbol">R$</span>
+                <input 
+                  type="text" 
+                  id="editItemPrice" 
+                  class="form-input price-input" 
+                  placeholder="0,00"
+                  inputmode="decimal"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="cancelEditBtn" class="btn btn-secondary">Cancelar</button>
+          <button type="button" id="saveEditBtn" class="btn btn-primary">Salvar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
